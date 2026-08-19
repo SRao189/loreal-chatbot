@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Oreal Beauty Genius Atelier</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="beauty-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-lens" aria-hidden="true"></div>
+
+    <main id="studio" class="studio" data-mode="idle" data-domain="general">
+      <header class="studio-mark" aria-label="L'Oreal studio header">
+        <a class="brand-mark" href="#" aria-label="L'Oreal Paris home">
+          <span class="brand-name">L'Oreal</span>
+          <span class="brand-city">Paris</span>
+        </a>
+        <p>An atelier that listens before it recommends.</p>
+      </header>
+
+      <section class="studio-hero" aria-label="Interactive beauty atelier">
+        <div class="studio-copy">
+          <p class="eyebrow">Smart Routine &amp; Product Advisor</p>
+          <h1 id="studio-headline">What are we solving today.</h1>
+          <div id="latest-question" class="latest-question" hidden></div>
+        </div>
+
+        <nav class="studio-domain-rail" aria-label="Beauty domains">
+          <span data-domain-option="skincare">Skin</span>
+          <span data-domain-option="haircare">Hair</span>
+          <span data-domain-option="makeup">Makeup</span>
+          <span data-domain-option="fragrance">Scent</span>
+        </nav>
+      </section>
+
+      <ol class="studio-rail" aria-label="Advisor reasoning stages">
+        <li class="is-active">
+          <span>01</span>
+          <strong>Diagnose</strong>
+        </li>
+        <li>
+          <span>02</span>
+          <strong>Match</strong>
+        </li>
+        <li>
+          <span>03</span>
+          <strong>Sequence</strong>
+        </li>
+        <li>
+          <span>04</span>
+          <strong>Refine</strong>
+        </li>
+      </ol>
+
+      <section class="studio-prompts" aria-label="Example prompts">
+        <button type="button" data-prompt="Build me a simple L'Oreal skincare routine for dry skin.">
+          Build a dry-skin ritual
+        </button>
+        <button type="button" data-prompt="What is the difference between a serum and a treatment product?">
+          Compare serum and treatment
+        </button>
+        <button type="button" data-prompt="Help me choose a L'Oreal lipstick finish for a formal event.">
+          Curate a formal lip finish
+        </button>
+        <button type="button" data-prompt="What should I ask before changing my hair color?">
+          Prepare a hair-color consult
+        </button>
+      </section>
+
+      <section id="studio-transcript" class="studio-transcript" aria-live="polite">
+        <article class="studio-turn assistant">
+          <p>
+            Tell the atelier your skin, hair, makeup, or fragrance goal. The
+            stage will shift as the advisor diagnoses the brief and builds a
+            L'Oreal-focused recommendation.
+          </p>
+        </article>
+      </section>
+
+      <form id="studio-form" class="studio-console">
+        <label class="sr-only" for="user-input">Ask a L'Oreal beauty question</label>
+        <textarea
+          id="user-input"
+          name="message"
+          rows="1"
+          maxlength="1200"
+          placeholder="Tell the atelier what you need..."
+          autocomplete="off"
+          required
+        ></textarea>
+        <button id="send-button" type="submit">Send</button>
+        <p class="console-note">Not medical advice. For irritation, allergy, or infection, consult a qualified professional.</p>
+      </form>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 L'Oreal-inspired student project. Not affiliated with L'Oreal.</span>
+        <nav aria-label="Footer">
+          <a href="https://www.lorealparisusa.com/privacy-policy" rel="noreferrer">Privacy Policy</a>
+          <a href="https://www.lorealparisusa.com/contact-us" rel="noreferrer">Contact</a>
+        </nav>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="experience.js"></script>
+  </body>
+</html>
