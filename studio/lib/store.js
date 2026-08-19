@@ -19,6 +19,7 @@ export const useStudioStore = create((set, get) => ({
   activeRailStep: 0,
 
   submit: async (question) => {
+    if (get().isLoading) return;
     const trimmed = question.trim();
     if (!trimmed) return;
 
