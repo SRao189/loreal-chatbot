@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { headlines, detectDomain, isRefusal, formatReply } from "./text.js";
+import { headlines, detectDomain, isRefusal, formatReply, escapeHtml } from "./text.js";
 import { askAdvisor } from "./workerClient.js";
 
 let nextId = 1;
@@ -52,7 +52,7 @@ export const useStudioStore = create((set, get) => ({
         domain: "general",
         isLoading: false,
         transcript: state.transcript.map((turn) =>
-          turn.id === assistantTurnId ? { ...turn, text: result.error, status: "error" } : turn
+          turn.id === assistantTurnId ? { ...turn, text: escapeHtml(result.error), status: "error" } : turn
         ),
       }));
       return;
