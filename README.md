@@ -1,17 +1,36 @@
 # L'Oreal Smart Routine & Product Advisor
 
-A branded chatbot project for the L'Oreal assignment. The static frontend can be
-hosted on GitHub Pages, while API calls go through a Cloudflare Worker so no API
-key is exposed in browser JavaScript.
+A branded chatbot project for the L'Oreal assignment.
 
-## Files
+**Live site:** https://srao189.github.io/loreal-chatbot/
+**Live API:** https://loreal-chatbot.srao045.workers.dev/
 
-- `index.html` - page structure and chat interface
-- `styles.css` - L'Oreal-inspired visual styling
-- `script.js` - chat UI, latest question display, and conversation history
-- `experience.js` - native WebGL beauty shader, cursor lens, and story reveals
-- `RESOURCE_cloudflare-worker.js` - secure Worker proxy for OpenAI, with Gemini fallback
-- `wrangler.toml` - Cloudflare Worker configuration
+The frontend (`studio/`, Next.js static export) is hosted on GitHub Pages via the
+`gh-pages` branch. API calls go through a Cloudflare Worker so no API key is
+exposed in browser JavaScript.
+
+## Current app: `studio/`
+
+The canonical frontend is the Next.js app in `studio/` — a full redesign
+("Midnight Atelier": near-black stage, gold as a rare accent, real domain
+controls, honest status states, Georgia display + Archivo body/label
+typography). See `PRODUCT.md` and `DESIGN.md` at the repo root for the design
+system. To rebuild and redeploy the static site:
+
+```powershell
+cd C:\Users\sahar\loreal-chatbot\studio
+npm run build
+# then copy studio/out/* into a gh-pages branch checkout and push
+```
+
+## Legacy files (root)
+
+The original vanilla-JS version, kept for reference — no longer the deployed
+frontend:
+
+- `index.html` / `styles.css` / `script.js` / `experience.js` - original studio-stage chatbot
+- `RESOURCE_cloudflare-worker.js` - secure Worker proxy for OpenAI, with Gemini fallback (still live, unchanged)
+- `wrangler.toml` - Cloudflare Worker configuration (`ALLOWED_ORIGIN` now points at the GitHub Pages origin)
 
 ## Local Gemini setup
 
