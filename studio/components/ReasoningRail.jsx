@@ -2,24 +2,20 @@
 
 import { useStudioStore } from "../lib/store.js";
 
-const steps = [
-  { label: "01", title: "Diagnose" },
-  { label: "02", title: "Match" },
-  { label: "03", title: "Sequence" },
-  { label: "04", title: "Refine" },
-];
+const statusText = {
+  idle: "Listening",
+  thinking: "Finding your recommendation",
+  answering: "Ready",
+  refused: "Ready",
+};
 
 export default function ReasoningRail() {
-  const activeRailStep = useStudioStore((state) => state.activeRailStep);
+  const mode = useStudioStore((state) => state.mode);
 
   return (
-    <ol className="studio-rail" aria-label="Advisor reasoning stages">
-      {steps.map((step, index) => (
-        <li key={step.title} className={index === activeRailStep ? "is-active" : ""}>
-          <span>{step.label}</span>
-          <strong>{step.title}</strong>
-        </li>
-      ))}
-    </ol>
+    <p className="studio-status" role="status" aria-live="polite">
+      <span className="status-dot" aria-hidden="true" />
+      {statusText[mode] || statusText.idle}
+    </p>
   );
 }

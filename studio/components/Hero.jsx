@@ -3,15 +3,16 @@
 import { useStudioStore, headlines } from "../lib/store.js";
 
 const domainOptions = [
-  { key: "skincare", label: "Skin" },
-  { key: "haircare", label: "Hair" },
-  { key: "makeup", label: "Makeup" },
-  { key: "fragrance", label: "Scent" },
+  { key: "skincare", label: "Skin", prompt: "I'd like help building a skincare routine." },
+  { key: "haircare", label: "Hair", prompt: "I'd like help with a haircare routine." },
+  { key: "makeup", label: "Makeup", prompt: "I'd like help choosing makeup." },
+  { key: "fragrance", label: "Scent", prompt: "I'd like help finding a fragrance." },
 ];
 
 export default function Hero() {
   const domain = useStudioStore((state) => state.domain);
   const latestQuestion = useStudioStore((state) => state.latestQuestion);
+  const submit = useStudioStore((state) => state.submit);
 
   return (
     <section className="studio-hero" aria-label="Interactive beauty atelier">
@@ -27,9 +28,14 @@ export default function Hero() {
 
       <nav className="studio-domain-rail" aria-label="Beauty domains">
         {domainOptions.map((option) => (
-          <span key={option.key} className={domain === option.key ? "is-active" : ""}>
+          <button
+            key={option.key}
+            type="button"
+            className={domain === option.key ? "is-active" : ""}
+            onClick={() => submit(option.prompt)}
+          >
             {option.label}
-          </span>
+          </button>
         ))}
       </nav>
     </section>

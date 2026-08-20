@@ -4,19 +4,12 @@ import { askAdvisor } from "./workerClient.js";
 
 let nextId = 1;
 
-function pulseRail(set) {
-  [0, 1, 2, 3].forEach((step, index) => {
-    setTimeout(() => set({ activeRailStep: step }), index * 180);
-  });
-}
-
 export const useStudioStore = create((set, get) => ({
   mode: "idle",
   domain: "general",
   transcript: [],
   latestQuestion: "",
   isLoading: false,
-  activeRailStep: 0,
 
   submit: async (question) => {
     if (get().isLoading) return;
@@ -38,7 +31,6 @@ export const useStudioStore = create((set, get) => ({
         { id: assistantTurnId, role: "assistant", text: "Diagnosing your request...", status: "thinking" },
       ],
     }));
-    pulseRail(set);
 
     const conversationHistory = get()
       .transcript.filter((turn) => turn.id !== assistantTurnId)

@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { useStudioStore } from "../lib/store.js";
 
 const domainColors = {
-  general: [0.78, 0.64, 0.34],
-  skincare: [0.86, 0.68, 0.58],
-  haircare: [0.72, 0.42, 0.22],
-  makeup: [0.72, 0.16, 0.24],
-  fragrance: [0.44, 0.34, 0.78],
+  general: [0.72, 0.61, 0.37],
+  skincare: [0.79, 0.66, 0.49],
+  haircare: [0.75, 0.54, 0.35],
+  makeup: [0.78, 0.37, 0.42],
+  fragrance: [0.61, 0.53, 0.77],
 };
 
 function compileShader(gl, type, source) {
@@ -79,20 +79,17 @@ export default function StageCanvas() {
         float wave = sin((uv.x * 7.0) + (u_time * 0.45) + (u_scroll * 0.002)) * 0.018;
         vec2 silk = vec2(uv.x + wave, uv.y);
 
-        float aura = circle(silk, mouse, 0.11, 0.28);
+        float aura = circle(silk, mouse, 0.05, 0.14);
         float ribbonA = smoothstep(0.015, 0.0, abs(silk.y - (0.28 + sin(silk.x * 4.0 + u_time * 0.3) * 0.04)));
         float ribbonB = smoothstep(0.012, 0.0, abs(silk.y - (0.68 + cos(silk.x * 5.0 - u_time * 0.22) * 0.035)));
-        float vignette = smoothstep(0.92, 0.22, distance(uv, vec2(0.5)));
 
         vec3 champagne = u_domainColor;
-        vec3 porcelain = vec3(0.94, 0.88, 0.74);
         vec3 ink = vec3(0.02, 0.018, 0.015);
 
-        float intensity = 0.05 + (aura * 0.32) + (ribbonA * 0.08) + (ribbonB * 0.06);
-        vec3 color = mix(porcelain, champagne, intensity);
-        color = mix(color, ink, (1.0 - vignette) * 0.10);
+        float intensity = (aura * 0.5) + (ribbonA * 0.06) + (ribbonB * 0.05);
+        vec3 color = mix(ink, champagne, intensity);
 
-        gl_FragColor = vec4(color, min(0.28, intensity * 0.4 + 0.04));
+        gl_FragColor = vec4(color, min(0.1, intensity * 0.16));
       }
     `;
 
