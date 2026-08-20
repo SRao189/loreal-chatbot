@@ -3,4 +3,4 @@ main = "RESOURCE_cloudflare-worker.js"
 compatibility_date = "2026-08-19"
 
 [vars]
-ALLOWED_ORIGIN = "https://loreal-chatbot1.pages.dev"
+ALLOWED_ORIGIN = "https://srao189.github.io"
