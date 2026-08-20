@@ -1,6 +1,6 @@
 export const WORKER_ENDPOINTS = {
-  local: "http://127.0.0.1:8787",
-  production: "https://YOUR-CLOUDFLARE-WORKER.workers.dev",
+  local: "http://127.0.0.1:8787/api/chat",
+  production: "/api/chat",
 };
 
 export function getWorkerEndpoint() {

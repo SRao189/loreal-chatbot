@@ -6,6 +6,8 @@ const GEMINI_MODELS = [
 const devOrigins = new Set([
   "http://127.0.0.1:8088",
   "http://localhost:8088",
+  "http://127.0.0.1:3000",
+  "http://localhost:3000",
 ]);
 
 const systemPrompt = `
@@ -18,6 +20,12 @@ Do not give medical diagnosis. For severe irritation, allergic reaction, infecti
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname !== "/api/chat") {
+      return env.ASSETS.fetch(request);
+    }
+
     const corsHeaders = getCorsHeaders(request, env);
 
     if (request.method === "OPTIONS") {
