@@ -79,7 +79,7 @@ export default function StageCanvas() {
         float wave = sin((uv.x * 7.0) + (u_time * 0.45) + (u_scroll * 0.002)) * 0.018;
         vec2 silk = vec2(uv.x + wave, uv.y);
 
-        float aura = circle(silk, mouse, 0.20, 0.44);
+        float aura = circle(silk, mouse, 0.11, 0.28);
         float ribbonA = smoothstep(0.015, 0.0, abs(silk.y - (0.28 + sin(silk.x * 4.0 + u_time * 0.3) * 0.04)));
         float ribbonB = smoothstep(0.012, 0.0, abs(silk.y - (0.68 + cos(silk.x * 5.0 - u_time * 0.22) * 0.035)));
         float vignette = smoothstep(0.92, 0.22, distance(uv, vec2(0.5)));
@@ -88,11 +88,11 @@ export default function StageCanvas() {
         vec3 porcelain = vec3(0.94, 0.88, 0.74);
         vec3 ink = vec3(0.02, 0.018, 0.015);
 
-        float intensity = 0.16 + (aura * 0.65) + (ribbonA * 0.42) + (ribbonB * 0.34);
+        float intensity = 0.05 + (aura * 0.32) + (ribbonA * 0.08) + (ribbonB * 0.06);
         vec3 color = mix(porcelain, champagne, intensity);
         color = mix(color, ink, (1.0 - vignette) * 0.10);
 
-        gl_FragColor = vec4(color, min(0.92, intensity * 0.95 + 0.24));
+        gl_FragColor = vec4(color, min(0.28, intensity * 0.4 + 0.04));
       }
     `;
 
