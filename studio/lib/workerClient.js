@@ -1,6 +1,6 @@
 export const WORKER_ENDPOINTS = {
-  local: "http://127.0.0.1:8787/api/chat",
-  production: "/api/chat",
+  local: "http://127.0.0.1:8787",
+  production: "https://loreal-chatbot.srao045.workers.dev",
 };
 
 export function getWorkerEndpoint() {
