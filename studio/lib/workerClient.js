@@ -20,7 +20,10 @@ export async function askAdvisor(conversationHistory) {
 
     if (!response.ok) {
       const errorText = await response.text();
-      return { error: errorText || `Request failed with status ${response.status}` };
+      return {
+        error:
+          "The secure atelier Worker did not respond. Check the Cloudflare Worker URL and secret configuration, then try again.",
+      };
     }
 
     const data = await response.json();
